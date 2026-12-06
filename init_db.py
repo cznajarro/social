@@ -3,12 +3,10 @@ import sqlite3
 connection = sqlite3.connect("posts.db")
 
 connection.execute("""
-    CREATE TABLE IF NOT EXISTS users (
+    CREATE TABLE IF NOT EXISTS posts (
         id INTEGER PRIMARY KEY,
-        username TEXT NOT NULL UNIQUE,
-        password_hash TEXT NOT NULL,
-        avatar_filename TEXT
-	author_id INTEGER REFERENCES users(id),
+        content TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
 """)
 
