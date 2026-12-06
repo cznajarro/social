@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request
+import sqlite3
+from flask import Flask, render_template, request, redirect
 
 app = Flask(__name__)
 
@@ -13,6 +14,14 @@ def index():
         if len(content) > 200:
             return "Post cannot exceed 200 characters.", 400
 
-        print(content)
+        connection = sqlite3.connect("posts.db")
+        connection.execute(
+            "INSERT INTO posts (content) VALUES (?)",
+            (content,)
+        )
+        connection.commit()
+        connection.close()
+
+        return redirect("/")
 
     return render_template("index.html")
