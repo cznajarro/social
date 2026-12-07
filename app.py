@@ -31,3 +31,7 @@ def index():
     connection.close()
 
     return render_template("index.html", posts=posts)
+
+@app.route("/login")
+def login():
+    return render_template("login.html")
