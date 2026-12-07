@@ -1,7 +1,9 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect
+from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -32,6 +34,26 @@ def index():
 
     return render_template("index.html", posts=posts)
 
-@app.route("/login")
+
+@app.route("/login", methods=["GET", "POST"])
 def login():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+
+        connection = sqlite3.connect("posts.db")
+        user = connection.execute(
+            "SELECT id, password_hash FROM users WHERE username = ?",
+            (username,)
+        ).fetchone()
+        connection.close()
+
+        if user is None:
+            return "Incorrect username or password.", 401
+
+        if not check_password_hash(user[1], password):
+            return "Incorrect username or password.", 401
+
+        return "Your username and password are correct."
+
     return render_template("login.html")
