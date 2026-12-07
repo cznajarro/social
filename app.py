@@ -1,12 +1,21 @@
+import os
 import sqlite3
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, session
+from flask_wtf.csrf import CSRFProtect
 from werkzeug.security import check_password_hash
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ["TINY_SOCIAL_SECRET"]
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+csrf = CSRFProtect(app)
 
 
 @app.route("/", methods=["GET", "POST"])
 def index():
+    if "user_id" not in session:
+        return redirect("/login")
+
     if request.method == "POST":
         content = request.form.get("content", "").strip()
 
@@ -54,6 +63,14 @@ def login():
         if not check_password_hash(user[1], password):
             return "Incorrect username or password.", 401
 
-        return "Your username and password are correct."
+        session.clear()
+        session["user_id"] = user[0]
+        return redirect("/")
 
     return render_template("login.html")
+
+
+@app.route("/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return redirect("/login")
