@@ -24,4 +24,10 @@ def index():
 
         return redirect("/")
 
-    return render_template("index.html")
+    connection = sqlite3.connect("posts.db")
+    posts = connection.execute(
+        "SELECT content, created_at FROM posts ORDER BY id DESC"
+    ).fetchall()
+    connection.close()
+
+    return render_template("index.html", posts=posts)
