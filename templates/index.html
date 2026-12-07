@@ -12,5 +12,12 @@
     <textarea name="content" maxlength="200" placeholder="Write a post"></textarea>
     <button type="submit">Post</button>
 </form>
+<h2>Posts</h2>
+
+{% for post in posts %}
+    <p>{{ post[0] }}</p>
+    <small>{{ post[1] }} UTC</small>
+{% endfor %}
+
 </body>
 </html>
