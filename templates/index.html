@@ -8,6 +8,8 @@
 </head>
 <body>
     <h1>Social</h1>
+<p><a href="/users/{{ session['user_id'] }}">My profile</a></p>
+
 <p><a href="/change-password">Change password</a></p>
 
 
@@ -30,7 +32,13 @@
     {% for post in posts %}
         <article>
             <p>
-                <strong>{{ post[2] or "Unknown author" }}</strong>:
+                <strong>
+    {% if post[2] %}
+        <a href="/users/{{ post[4] }}">{{ post[2] }}</a>
+    {% else %}
+        Unknown author
+    {% endif %}
+</strong>:
                 {{ post[0] }}
             </p>
 
