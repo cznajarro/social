@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user[1] }} — Tiny Social</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="profile-page">
+        <nav class="profile-nav">
+            <a href="/">Back to feed</a>
+        </nav>
+
+        <h1>{{ user[1] }}</h1>
+        <h2>Posts</h2>
+
+        {% for post in posts %}
+            <article class="profile-post">
+                <p>{{ post[0] }}</p>
+                <small>{{ post[1] }} UTC</small>
+            </article>
+        {% else %}
+            <p>No posts yet.</p>
+        {% endfor %}
+    </main>
+</body>
+</html>
