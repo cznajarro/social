@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Tiny Social</h1>
+    <h1>Social</h1>
 
     <form method="POST" action="/">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -26,8 +26,13 @@
     <h2>Posts</h2>
 
     {% for post in posts %}
-        <p>{{ post[0] }}</p>
-        <small>{{ post[1] }} UTC</small>
+        <article>
+            <p>
+                <strong>{{ post[2] or "Unknown author" }}</strong>:
+                {{ post[0] }}
+            </p>
+            <small>{{ post[1] }} UTC</small>
+        </article>
     {% endfor %}
 </body>
 </html>
