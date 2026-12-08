@@ -6,6 +6,7 @@ connection.execute("""
     CREATE TABLE IF NOT EXISTS posts (
         id INTEGER PRIMARY KEY,
         content TEXT NOT NULL,
+        author_id INTEGER REFERENCES users(id),
         created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
 """)
