@@ -11,6 +11,12 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 csrf = CSRFProtect(app)
 
 
+def get_connection():
+    connection = sqlite3.connect("posts.db")
+    connection.execute("PRAGMA foreign_keys = ON")
+    return connection
+
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     if "user_id" not in session:
@@ -25,20 +31,23 @@ def index():
         if len(content) > 200:
             return "Post cannot exceed 200 characters.", 400
 
-        connection = sqlite3.connect("posts.db")
+        connection = get_connection()
         connection.execute(
-            "INSERT INTO posts (content) VALUES (?)",
-            (content,)
+            "INSERT INTO posts (content, author_id) VALUES (?, ?)",
+            (content, session["user_id"])
         )
         connection.commit()
         connection.close()
 
         return redirect("/")
 
-    connection = sqlite3.connect("posts.db")
-    posts = connection.execute(
-        "SELECT content, created_at FROM posts ORDER BY id DESC"
-    ).fetchall()
+    connection = get_connection()
+    posts = connection.execute("""
+        SELECT posts.content, posts.created_at, users.username
+        FROM posts
+        LEFT JOIN users ON posts.author_id = users.id
+        ORDER BY posts.id DESC
+    """).fetchall()
     connection.close()
 
     return render_template("index.html", posts=posts)
@@ -50,7 +59,7 @@ def login():
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
 
-        connection = sqlite3.connect("posts.db")
+        connection = get_connection()
         user = connection.execute(
             "SELECT id, password_hash FROM users WHERE username = ?",
             (username,)
