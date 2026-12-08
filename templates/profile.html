@@ -13,6 +13,22 @@
         </nav>
 
         <h1>{{ user[1] }}</h1>
+{% if user[0] == session["user_id"] %}
+    <form method="POST"
+          action="/upload-avatar"
+          enctype="multipart/form-data">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <p>
+            <label for="avatar">Profile picture</label>
+            <input id="avatar" name="avatar" type="file"
+                   accept="image/jpeg,image/png,image/webp" required>
+        </p>
+
+        <button type="submit">Upload picture</button>
+    </form>
+{% endif %}
         <h2>Posts</h2>
 
         {% for post in posts %}
