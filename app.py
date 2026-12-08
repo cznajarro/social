@@ -43,7 +43,8 @@ def index():
 
     connection = get_connection()
     posts = connection.execute("""
-        SELECT posts.content, posts.created_at, users.username
+        SELECT posts.content, posts.created_at, users.username,
+               posts.id, posts.author_id
         FROM posts
         LEFT JOIN users ON posts.author_id = users.id
         ORDER BY posts.id DESC
@@ -83,3 +84,22 @@ def login():
 def logout():
     session.clear()
     return redirect("/login")
+
+@app.route("/posts/<int:post_id>/delete", methods=["POST"])
+def delete_post(post_id):
+    if "user_id" not in session:
+        return redirect("/login")
+
+    connection = get_connection()
+    result = connection.execute(
+        "DELETE FROM posts WHERE id = ? AND author_id = ?",
+        (post_id, session["user_id"])
+    )
+    deleted = result.rowcount
+    connection.commit()
+    connection.close()
+
+    if deleted == 0:
+        return "Post not found or you cannot delete it.", 404
+
+    return redirect("/")
