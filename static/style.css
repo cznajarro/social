@@ -1,3 +1,23 @@
 body {
     font-family: Arial, sans-serif;
 }
+
+.profile-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+    overflow-wrap: anywhere;
+}
+
+.profile-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+}
+
+.profile-post {
+    padding: 16px 0;
+    border-bottom: 1px solid #ccc;
+}
