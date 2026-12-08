@@ -148,3 +148,33 @@ def change_password():
         return redirect("/login")
 
     return render_template("change_password.html")
+
+@app.route("/users/<int:user_id>")
+def profile(user_id):
+    if "user_id" not in session:
+        return redirect("/login")
+
+    connection = get_connection()
+
+    user = connection.execute(
+        "SELECT id, username FROM users WHERE id = ?",
+        (user_id,)
+    ).fetchone()
+
+    if user is None:
+        connection.close()
+        return "User not found.", 404
+
+    posts = connection.execute(
+        """
+        SELECT content, created_at
+        FROM posts
+        WHERE author_id = ?
+        ORDER BY id DESC
+        """,
+        (user_id,)
+    ).fetchall()
+
+    connection.close()
+
+    return render_template("profile.html", user=user, posts=posts)
