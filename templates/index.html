@@ -31,7 +31,16 @@
                 <strong>{{ post[2] or "Unknown author" }}</strong>:
                 {{ post[0] }}
             </p>
+
             <small>{{ post[1] }} UTC</small>
+
+            {% if post[4] == session["user_id"] %}
+                <form method="POST" action="/posts/{{ post[3] }}/delete">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <button type="submit">Delete</button>
+                </form>
+            {% endif %}
         </article>
     {% endfor %}
 </body>
