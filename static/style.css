@@ -21,3 +21,15 @@ body {
     padding: 16px 0;
     border-bottom: 1px solid #ccc;
 }
+
+.avatar {
+    display: block;
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-page input[type="file"] {
+    max-width: 100%;
+}
