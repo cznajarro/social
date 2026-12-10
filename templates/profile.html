@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ user[1] }} — Tiny Social</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css?v=avatar-editor-1">
 </head>
 <body>
     <main class="profile-page">
@@ -29,16 +29,19 @@
         {% endif %}
 
         {% if user[0] == session["user_id"] %}
-            <form method="POST"
+            <form id="avatar-form"
+                  class="avatar-upload"
+                  method="POST"
                   action="/upload-avatar"
-                  enctype="multipart/form-data">
+                  enctype="multipart/form-data"
+                  data-profile-url="/users/{{ user[0] }}">
 
                 <input type="hidden"
                        name="csrf_token"
                        value="{{ csrf_token() }}">
 
                 <p>
-                    <label for="avatar">Profile picture</label>
+                    <label for="avatar">Change profile picture</label>
                     <input id="avatar"
                            name="avatar"
                            type="file"
@@ -46,7 +49,64 @@
                            required>
                 </p>
 
-                <button type="submit">Upload picture</button>
+                <section id="avatar-editor"
+                         class="avatar-editor"
+                         aria-labelledby="avatar-editor-title"
+                         hidden>
+                    <h2 id="avatar-editor-title">Adjust your picture</h2>
+                    <p id="avatar-help">
+                        Drag the photo or use the sliders to position it.
+                        The circle shows how your avatar will look.
+                    </p>
+
+                    <canvas id="avatar-preview"
+                            class="avatar-preview"
+                            width="256"
+                            height="256"
+                            role="img"
+                            aria-label="Preview of your cropped profile picture"
+                            aria-describedby="avatar-help">
+                        Your browser cannot display this preview.
+                    </canvas>
+
+                    <fieldset id="avatar-controls" class="avatar-controls">
+                        <legend>Crop controls</legend>
+
+                        <label for="avatar-zoom">
+                            Zoom: <output id="avatar-zoom-value">1.0×</output>
+                        </label>
+                        <input id="avatar-zoom" type="range"
+                               min="1" max="4" step="0.05" value="1">
+
+                        <label for="avatar-x">Horizontal position</label>
+                        <input id="avatar-x" type="range"
+                               min="0" max="100" step="0.1" value="50">
+
+                        <label for="avatar-y">Vertical position</label>
+                        <input id="avatar-y" type="range"
+                               min="0" max="100" step="0.1" value="50">
+
+                        <button id="avatar-reset" type="button">Reset crop</button>
+                    </fieldset>
+
+                    <p>Only the cropped, resized picture is uploaded.</p>
+                </section>
+
+                <p id="avatar-status" class="avatar-status" role="status"
+                   aria-live="polite" aria-atomic="true"></p>
+                <p id="avatar-login-link" hidden>
+                    <a href="/login">Log in again</a>
+                </p>
+
+                <button id="avatar-submit" type="submit">Upload picture</button>
+
+                <noscript>
+                    <p>
+                        Enable JavaScript for preview and cropping.
+                        Otherwise, your original file is uploaded and
+                        the server makes a square crop from its center.
+                    </p>
+                </noscript>
             </form>
         {% endif %}
 
@@ -61,5 +121,9 @@
             <p>No posts yet.</p>
         {% endfor %}
     </main>
+
+    {% if user[0] == session["user_id"] %}
+        <script src="/static/avatar-editor.js?v=1" defer></script>
+    {% endif %}
 </body>
 </html>
