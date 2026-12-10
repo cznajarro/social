@@ -61,7 +61,7 @@ def index():
     connection = get_connection()
     posts = connection.execute("""
         SELECT posts.content, posts.created_at, users.username,
-               posts.id, posts.author_id
+               posts.id, posts.author_id, users.avatar_filename
         FROM posts
         LEFT JOIN users ON posts.author_id = users.id
         ORDER BY posts.id DESC
