@@ -20,6 +20,12 @@
                  alt="{{ user[1] }}'s profile picture"
                  width="128"
                  height="128">
+        {% else %}
+            <span class="avatar avatar-placeholder"
+                  role="img"
+                  aria-label="No profile picture">
+                {{ user[1][0] | upper }}
+            </span>
         {% endif %}
 
         {% if user[0] == session["user_id"] %}
