@@ -7,22 +7,32 @@
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>Social</h1>
-<p><a href="/users/{{ session['user_id'] }}">My profile</a></p>
+    <h1>Tiny Social</h1>
 
-<p><a href="/change-password">Change password</a></p>
-
+    <nav>
+        <p>
+            <a href="/users/{{ session['user_id'] }}">My profile</a>
+            ·
+            <a href="/change-password">Change password</a>
+        </p>
+    </nav>
 
     <form method="POST" action="/">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
 
-        <textarea name="content" maxlength="200" placeholder="Write a post"></textarea>
+        <textarea name="content"
+                  maxlength="200"
+                  placeholder="Write a post"></textarea>
 
         <button type="submit">Post</button>
     </form>
 
     <form method="POST" action="/logout">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
 
         <button type="submit">Log out</button>
     </form>
@@ -30,28 +40,48 @@
     <h2>Posts</h2>
 
     {% for post in posts %}
-        <article>
-            <p>
-                <strong>
-    {% if post[2] %}
-        <a href="/users/{{ post[4] }}">{{ post[2] }}</a>
-    {% else %}
-        Unknown author
-    {% endif %}
-</strong>:
-                {{ post[0] }}
-            </p>
+        <article class="feed-post">
 
+            {% if post[2] %}
+                <a class="post-author" href="/users/{{ post[4] }}">
+
+                    {% if post[5] %}
+                        <img class="feed-avatar"
+                             src="/avatars/{{ post[4] }}"
+                             alt=""
+                             width="40"
+                             height="40">
+                    {% else %}
+                        <span class="feed-avatar" aria-hidden="true">
+                            {{ post[2][0] | upper }}
+                        </span>
+                    {% endif %}
+
+                    <strong>{{ post[2] }}</strong>
+                </a>
+            {% else %}
+                <div class="post-author">
+                    <span class="feed-avatar" aria-hidden="true">?</span>
+                    <strong>Unknown author</strong>
+                </div>
+            {% endif %}
+
+            <p>{{ post[0] }}</p>
             <small>{{ post[1] }} UTC</small>
 
             {% if post[4] == session["user_id"] %}
                 <form method="POST" action="/posts/{{ post[3] }}/delete">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
 
                     <button type="submit">Delete</button>
                 </form>
             {% endif %}
+
         </article>
+    {% else %}
+        <p>No posts yet.</p>
     {% endfor %}
 </body>
 </html>
