@@ -75,3 +75,81 @@ body {
     font-size: 48px;
     font-weight: bold;
 }
+
+/* Profile-photo preview and crop controls. */
+.avatar-upload {
+    margin: 24px 0;
+}
+
+.avatar-upload label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.avatar-upload input[type="file"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+}
+
+.avatar-editor[hidden] {
+    display: none;
+}
+
+.avatar-preview {
+    display: block;
+    width: min(100%, 256px);
+    height: auto;
+    margin: 16px auto;
+    border-radius: 50%;
+    background-color: #eee;
+    box-shadow: 0 0 0 2px #666;
+    cursor: grab;
+    touch-action: none;
+}
+
+.avatar-preview:active {
+    cursor: grabbing;
+}
+
+.avatar-controls {
+    min-width: 0;
+    margin: 16px 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+}
+
+.avatar-controls input[type="range"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 12px;
+}
+
+.avatar-upload button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 16px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.avatar-upload button:disabled {
+    cursor: default;
+    opacity: 0.6;
+}
+
+.avatar-upload :focus-visible {
+    outline: 3px solid #2357b7;
+    outline-offset: 3px;
+}
+
+.avatar-status {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.avatar-status.is-error {
+    color: #a11919;
+}
